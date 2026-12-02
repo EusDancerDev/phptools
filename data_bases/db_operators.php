@@ -39,7 +39,7 @@ function close_connection($connection) {
 
 function create_database($connection, $dbname) {
 	$createdbsyn = "CREATE DATABASE $dbname";
-	$createdbcomm = generic_mysql_command($connection, $createdbsyn);
+	$createdbcomm = custom_mysql_query($connection, $createdbsyn);
 	return $createdbcomm;
 }
 

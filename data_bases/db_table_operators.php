@@ -1,6 +1,6 @@
 <?php
 
-function generic_mysql_command($connection, $mysql_syntax) {
+function custom_mysql_query($connection, $mysql_syntax) {
 	$mysql_comm = mysqli_query($connection, $mysql_syntax);
 	// $connection->query($mysql_syntax);	
 	return $mysql_comm;
@@ -14,7 +14,7 @@ function create_table($connection, $new_table, $nameAndDTypeClause) {
 	  use 'COLLATE utf8mb4_bin'.
 	*/
 
-	$createTableComm = generic_mysql_command($connection, $createTableSyn);
+	$createTableComm = custom_mysql_query($connection, $createTableSyn);
 	return $createTableComm;
 }
 
@@ -27,7 +27,7 @@ function drop_table($connection, $table, $exists_ok=True) {
 		$dropTableSyn = "DROP TABLE $table";
 	}
 
-	generic_mysql_command($connection, $dropTableSyn);
+	custom_mysql_query($connection, $dropTableSyn);
 }
 
 function show_tables($connection, $pattern=NULL, $rename_result_column=NULL) {
@@ -77,7 +77,7 @@ function select_from_table($connection,
 		return $selFromTableSyn;
 	}
 	else {
-		$filteredData = generic_mysql_command($connection, $selFromTableSyn);
+		$filteredData = custom_mysql_query($connection, $selFromTableSyn);
 		return $filteredData;
 	}
 }
@@ -111,14 +111,14 @@ function update_table_fields($connection,
 		$updateTableSyn = "UPDATE $table SET $setClause";
 	}
 	
-	$updateTableComm = generic_mysql_command($connection, $updateTableSyn);
+	$updateTableComm = custom_mysql_query($connection, $updateTableSyn);
 	return $updateTableComm;
 }
 
 function insert_values_into_table($connection, $table, $allValueStr) {
 
 	$insertValueSyn = "INSERT INTO $table VALUES($allValueStr)";
-	$insertValueComm = generic_mysql_command($connection, $insertValueSyn);
+	$insertValueComm = custom_mysql_query($connection, $insertValueSyn);
 	return $insertValueComm;
 
 }		
@@ -134,7 +134,7 @@ function delete_values_from_table($connection,
 		$delRowSyn = "DELETE FROM $table";
 	}
 	
-	$delRowComm = generic_mysql_command($connection, $delRowSyn);
+	$delRowComm = custom_mysql_query($connection, $delRowSyn);
 	return $delRowComm;
 }
 								  
@@ -160,7 +160,7 @@ function add_column_to_table($connection,
 								  on the first position or after a column.</p>");
 	}
 	
-	$addColComm = generic_mysql_command($connection, $addColSyn);
+	$addColComm = custom_mysql_query($connection, $addColSyn);
 	return $addColComm;
 	
 }
@@ -170,7 +170,7 @@ function remove_column_from_table($connection,
 								  $colName2Del) {
 								  
 	$delColSyn = "ALTER TABLE $table DROP COLUMN $colName2Del";			  
-	$delColComm = generic_mysql_command($connection, $delColSyn);
+	$delColComm = custom_mysql_query($connection, $delColSyn);
 	return $delColComm;
 	
 }
@@ -181,7 +181,7 @@ function rename_column_on_table($connection,
 								$renamedColName) {
 								  
 	$renameColSyn = "ALTER TABLE $table RENAME COLUMN $colName2Rename TO $renamedColName";	  
-	$renameColComm = generic_mysql_command($connection, $renameColSyn);
+	$renameColComm = custom_mysql_query($connection, $renameColSyn);
 	return $renameColComm;
 	
 }
@@ -192,7 +192,7 @@ function change_column_data_type($connection,
 								 $colNewDtype) {
 								  
 	$colNewDtypeChSyn = "ALTER TABLE $table MODIFY $col2ChDtype $colNewDtype";
-	$colNewDtypeChComm = generic_mysql_command($connection, $colNewDtypeChSyn);
+	$colNewDtypeChComm = custom_mysql_query($connection, $colNewDtypeChSyn);
 	return $colNewDtypeChComm;
 	
 }
@@ -212,7 +212,7 @@ function copy_table_by_fields($connection,
 									     $return_syntax_str_only=True);
 									     
 	$copyTableSyn = "CREATE TABLE $new_table AS $selFromTableSyn";
-	$copyTableComm = generic_mysql_command($connection, $copyTableSyn);
+	$copyTableComm = custom_mysql_query($connection, $copyTableSyn);
 	return $copyTableComm;
 
 }
